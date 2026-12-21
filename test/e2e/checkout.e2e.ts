@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { expect, test, type Page } from '@playwright/test'
-import { configured, createSession, getSession, payWithTestHelper } from './env.js'
+import { configured, createSession, getSession, payWithTestHelper, stagingPass } from './env.js'
 
 // A business's page, served by Playwright itself: the script tag build, nothing else. On localhost
 // because a test checkout may be framed there with no setup; any other site must be on the
@@ -25,6 +25,11 @@ async function openShop(page: Page, url: string) {
       contentType: 'text/html',
       body: '<!doctype html><meta name="viewport" content="width=device-width, initial-scale=1"><h1>Shop</h1><script src="/checkout.js"></script>',
     }),
+  )
+  // To the checkout's own address only, so no other site is ever sent the pass
+  const pass = stagingPass()
+  await page.route(`${new URL(url).origin}/**`, (route) =>
+    route.continue({ headers: { ...route.request().headers(), ...pass } }),
   )
   await page.goto(SHOP)
   await page.evaluate((url) => {
