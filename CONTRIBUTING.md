@@ -53,7 +53,7 @@ New scenario: add the row in the documentation repo first, `npm run sync-catalog
 
 `test/e2e/` drives Chromium, WebKit and an iPhone-sized WebKit through Playwright. Each test creates a fresh checkout session on the API with a sandbox key, serves a one-line shop page that loads `dist/checkout.js`, opens the checkout and checks what a business would see: `ready`, a test payment firing `onSuccess`, closing, closed sessions, an unknown token firing `onError`, the phone layout.
 
-Settings: `KETAPAY_E2E_BASE_URL` and `KETAPAY_E2E_SECRET_KEY` (see `test/e2e/env.ts`). The checkout URL the API returns must be reachable from the machine running the browsers. Run `npm run build` first, then `npm run test:e2e`.
+Settings: `KETAPAY_E2E_BASE_URL` and `KETAPAY_E2E_SECRET_KEY` (see `test/e2e/env.ts`). Staging checkout opens only on the team VPN, so run them there; CI gets in with a pass that lasts 30 minutes, signed with `KETAPAY_E2E_STAGING_PASS_KEY`. Run `npm run build` first, then `npm run test:e2e`.
 
 The **E2E** workflow runs on every merge to `main`, on pull requests that change the SDK or spec, nightly and by hand, reading the settings from Infisical (`ketapay-sdks`, staging); until they exist it reports "not configured" and passes. **Publish to npm** runs it on the release tag and refuses a stable release unless it passed.
 

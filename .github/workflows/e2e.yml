@@ -4,8 +4,8 @@
 # inside Publish to npm.
 #
 # Settings come from Infisical (project ketapay-sdks, shared by every KetaPay SDK, environment staging):
-#   KETAPAY_E2E_BASE_URL, KETAPAY_E2E_SECRET_KEY (required). The checkout URL the API returns must be
-#   reachable from GitHub's runners.
+#   KETAPAY_E2E_BASE_URL, KETAPAY_E2E_SECRET_KEY (required). KETAPAY_E2E_STAGING_PASS_KEY signs the pass
+#   that lets GitHub's runners into staging checkout, which is otherwise only for the team VPN.
 # Until the required ones exist, the job reports "not configured" and passes, unless `required` is set
 # (the publish workflow sets it for stable releases).
 name: E2E
@@ -93,7 +93,7 @@ jobs:
       - name: E2E tests
         if: steps.configured.outputs.yes == 'true'
         env:
-          KETAPAY_E2E_RUN_ID: e2e-js-gh-${{ github.run_id }} # stamped on all test data, for cleanup
+          KETAPAY_E2E_RUN_ID: e2e-js-gh-${{ github.run_id }}-${{ github.run_attempt }} # stamped on all test data, for cleanup
         run: npm run test:e2e
       - name: Upload the Playwright report (traces of failed tests)
         if: always() && steps.configured.outputs.yes == 'true'
