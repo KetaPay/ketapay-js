@@ -54,7 +54,6 @@ export function createSession(): Promise<Session> {
   counter++
   return api('POST', '/checkout_sessions', {
     amount: 1_500_000,
-    category: 'services',
     title: 'E2E browser checkout',
     description: 'Created by the ketapay-js e2e suite to test the checkout overlay.',
     milestones: [{ title: 'Whole job', amount: 1_500_000 }],
